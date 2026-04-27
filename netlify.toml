@@ -1,0 +1,28 @@
+# Netlify config cho thua-ke-vn
+#
+# Deploy qua CLI:
+#   netlify init         (kết nối/tạo site lần đầu)
+#   netlify deploy       (preview)
+#   netlify deploy --prod (production)
+
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback — mọi route đều trả về index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), camera=(), microphone=()"

@@ -1,0 +1,14 @@
+/* Global reset — App.css định nghĩa giao diện chính */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  min-height: 100svh;
+}
